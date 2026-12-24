@@ -37,3 +37,37 @@ No mathematician has read it through, and no paper comes with it.
 
 Apache 2.0, Copyright 2026 Anthropic, PBC. See `LICENSE`, and `NOTICE` and
 `ATTRIBUTION.md` in each folder.
+
+
+## Email
+
+grh-lean sends email via SMTP or Amazon SES.
+
+### Configure SMTP
+```yaml
+repo:
+  mail:
+    provider: smtp
+    host: smtp.gmail.com
+    port: 587
+    username: noreply@example.com
+    password: ${SMTP_PASSWORD}
+    tls: true
+    from: "grh-lean <noreply@example.com>"
+```
+
+### Send email
+```java
+@Autowired private MailService mail;
+
+mail.send(Email.builder()
+    .to("user@example.com")
+    .subject("Welcome to grh-lean!")
+    .template("welcome")
+    .model(Map.of("name", "John", "link", verifyUrl))
+    .build());
+```
+
+### Templates
+Thymeleaf templates in `src/main/resources/templates/email/`.
+Built-in templates: `welcome`, `reset-password`, `invite`, `weekly-digest`.
